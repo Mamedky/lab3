@@ -42,9 +42,62 @@ public:
     }
 };
 
+// Класс заказа
+class Order {
+public:
+    vector<Drink> selectedDrinks; //текущий заказ (дин. массив)
+
+    int checkNumber;              //номер чека внутри объекта Order
+    Order() {
+        checkNumber = 0;
+    }
+
+    //добавляем напиток d в текущий заказ
+    void addDrink(Drink d) {
+        selectedDrinks.push_back(d);
+    }
+
+    //очистка выбранных напитков
+    void clear() {
+        selectedDrinks.clear();
+    }
+
+    //показать выбранные напитки (только названия)
+    void showSelected() {
+        cout << "\nВаш выбор:\n";
+        for (int i = 0; i < selectedDrinks.size(); i++) {
+            cout << i + 1 << ". " << selectedDrinks[i].name << endl;
+        }
+    }
+
+    //создание чека
+    void createCheck() {
+        checkNumber++;
+        string fileName = "check" + to_string(checkNumber) + ".txt";  //как создается имя чека
+        ofstream file(fileName);                                     //открываем файловый поток для записи в файл
+
+        file << "Чек №" << checkNumber << endl;
+        file << "---------------------------" << endl;
+        //для каждого напитка выводим имя и ингредиенты
+        for (int i = 0; i < selectedDrinks.size(); i++) {
+            file << selectedDrinks[i].name << " - " << selectedDrinks[i].ingredients << endl;
+        }
+
+        file.close();
+        cout << "\n Чек сохранён в файл " << fileName << endl;
+    }
+};
+
 int main()
 {
     system ("chcp 1251");
     Menu menu;
     menu.showMenu();
+
+    Order order;
+    order.addDrink(menu.drinks[0]); // Кола
+    order.addDrink(menu.drinks[2]); // Газированная вода
+    order.showSelected();
+    order.createCheck();
+    return 0;
 }
