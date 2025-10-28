@@ -88,6 +88,14 @@ public:
     }
 };
 
+    void clearConsole() {
+    #ifdef _WIN32
+        system("cls");   // Windows
+    #else
+        system("clear"); // Linux / macOS
+    #endif
+    }
+
 int main()
 {
     system ("chcp 1251");
@@ -105,7 +113,7 @@ int main()
         cin >> choice;         //считываем с консоли
 
         if (choice == 1) {
-            //clearConsole();  // очистка консоли при входе в выбор
+            clearConsole();  // очистка консоли при входе в выбор
             order.clear();     //убираем предыдущий выбор
             menu.showMenu();
 
@@ -143,8 +151,8 @@ int main()
             // очищаем консоль после любого результата
             cout << "\nНажмите любую клавишу и Enter, чтобы продолжить...";
             string pause;
-            cin >> pause;  //жду вода
-           // clearConsole();
+            cin >> pause;  //жду ввода
+            clearConsole();
         }
         else if (choice == 2) {
             cout << "Выход из программы.\n";
