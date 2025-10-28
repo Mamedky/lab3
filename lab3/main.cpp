@@ -77,7 +77,7 @@ public:
         ofstream file(fileName);                                     //открываем файловый поток для записи в файл
 
         file << "Чек №" << checkNumber << endl;
-        file << "---------------------------" << endl;
+        file << "-------------------------------" << endl;
         //для каждого напитка выводим имя и ингредиенты
         for (int i = 0; i < selectedDrinks.size(); i++) {
             file << selectedDrinks[i].name << " - " << selectedDrinks[i].ingredients << endl;
@@ -95,8 +95,8 @@ int main()
     menu.showMenu();
 
     Order order;
-    order.addDrink(menu.drinks[0]); // Кола
-    order.addDrink(menu.drinks[2]); // Газированная вода
+    order.addDrink(menu.drinks[0]);  // Кола
+    order.addDrink(menu.drinks[2]);  // Газированная вода
     order.showSelected();
     order.createCheck();
     return 0;
