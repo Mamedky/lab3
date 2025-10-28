@@ -91,13 +91,71 @@ public:
 int main()
 {
     system ("chcp 1251");
-    Menu menu;
-    menu.showMenu();
-
+    Menu menu;                 //объект меню типа Меню
     Order order;
-    order.addDrink(menu.drinks[0]);  // Кола
-    order.addDrink(menu.drinks[2]);  // Газированная вода
-    order.showSelected();
-    order.createCheck();
+
+    bool running = true;       //для цикла гланого меню (пока 1 -> программа работает)
+    while (running) {
+        cout << "\nГлавное меню:\n";
+        cout << "1. Выбрать напитки\n";
+        cout << "2. Выйти\n";
+        cout << "Выберите нужный пункт меню (введите число): ";
+
+        int choice;            //для хранения выбора пользователя
+        cin >> choice;         //считываем с консоли
+
+        if (choice == 1) {
+            //clearConsole();  // очистка консоли при входе в выбор
+            order.clear();     //убираем предыдущий выбор
+            menu.showMenu();
+
+            cout << "\nВведите номер напитка (0 - закончить выбор): ";
+            int num;
+            while (true) {
+                cin >> num;
+                if (num == 0) break;
+                if (num > 0 && num <= menu.drinks.size()) {
+                    order.addDrink(menu.drinks[num - 1]);
+                    cout << menu.drinks[num - 1].name << " добавлен(а).\n";
+                } else {
+                    cout << "Неверный номер, попробуйте снова.\n";
+                }
+            }
+
+            // если ничего не выбрано — не создаём чек (((((и я это сделаю в последнюю очередь)))))
+           // if (order.isEmpty()) {
+            //    cout << "\nВы ничего не выбрали. Возврат в главное меню.\n";
+             //   continue;
+            //}
+
+            // показываем выбранное перед подтверждением
+            order.showSelected();
+            cout << "\nПодтвердить заказ? (1 - Да, 2 - Нет): ";
+            int confirm;
+            cin >> confirm;   //считываем ответ
+
+            if (confirm == 1) {
+                order.createCheck();
+            } else {
+                cout << "\nЗаказ отменён.\n";
+            }
+
+            // очищаем консоль после любого результата
+            cout << "\nНажмите любую клавишу и Enter, чтобы продолжить...";
+            string pause;
+            cin >> pause;  //жду вода
+           // clearConsole();
+        }
+        else if (choice == 2) {
+            cout << "Выход из программы.\n";
+            running = false;
+}
+        else {
+            cout << "Неверный пункт меню.\n";
+        }
+    }
+
     return 0;
 }
+
+
