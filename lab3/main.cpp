@@ -7,6 +7,17 @@
 
 using namespace std;
 
+int loadLastCheckNumber() {                       //Добавлено в2
+    ifstream file("lastCheck.txt");
+    int num = 0;
+    if (file >> num) return num;
+    return 0;
+}
+
+void saveLastCheckNumber(int num) {              //Добавлено в2
+    ofstream file("lastCheck.txt");
+    file << num;
+}
 
 // Класс напитки (у напитка атрибуты: назвавние и ингредиенты)
 class Drink {
@@ -49,7 +60,7 @@ public:
 
     int checkNumber;              //номер чека внутри объекта Order
     Order() {
-        checkNumber = 0;
+        checkNumber = loadLastCheckNumber();             //Добавлено в2
     }
 
     //добавляем напиток d в текущий заказ
@@ -89,6 +100,7 @@ public:
         }
 
         file.close();
+        saveLastCheckNumber(checkNumber);           //Добавлено в2
         cout << "\n Чек сохранён в файл " << fileName << endl;
     }
 };
